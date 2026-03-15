@@ -36,7 +36,7 @@ function App() {
   };
 
   const moviesQuery = useQuery({
-    queryKey: ["", { userQuery, userPage }],
+    queryKey: ["moviesQuery", { userQuery, userPage }],
     queryFn: () => fetchMovies(userQuery, userPage),
     enabled: userQuery !== "" && userPage > 0,
     placeholderData: keepPreviousData,
