@@ -1,13 +1,13 @@
 import type { Movie } from "../../types/movie";
+import { BASE_URL_IMG } from "../../services/movieService";
 import css from "./MovieGrid.module.css";
 
 interface MovieGridProps {
   onSelect: (mov: Movie) => void;
   movies: Movie[];
-  urlForImg: string;
 }
 
-export function MovieGrid({ onSelect, movies, urlForImg }: MovieGridProps) {
+export function MovieGrid({ onSelect, movies }: MovieGridProps) {
   return (
     <ul className={css.grid}>
       {movies.map(
@@ -38,7 +38,7 @@ export function MovieGrid({ onSelect, movies, urlForImg }: MovieGridProps) {
               <div className={css.card}>
                 <img
                   className={css.image}
-                  src={urlForImg + poster_path}
+                  src={BASE_URL_IMG + poster_path}
                   alt={title}
                   loading="lazy"
                 />

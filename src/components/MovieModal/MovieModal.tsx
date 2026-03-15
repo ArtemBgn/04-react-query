@@ -1,26 +1,17 @@
 import { createPortal } from "react-dom";
-import css from "./MovieModal.module.css";
 import type { Movie } from "../../types/movie";
 import { useEffect } from "react";
+import { BASE_URL_IMG } from "../../services/movieService";
+import css from "./MovieModal.module.css";
 
 interface MovieModalProps {
   movie: Movie;
   onClose: () => void;
-  urlForImg: string;
 }
 
 export function MovieModal({
   onClose,
-  movie: {
-    // id,
-    // poster_path,
-    backdrop_path,
-    title,
-    overview,
-    release_date,
-    vote_average,
-  },
-  urlForImg,
+  movie: { backdrop_path, title, overview, release_date, vote_average },
 }: MovieModalProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -60,7 +51,7 @@ export function MovieModal({
           &times;
         </button>
         <img
-          src={urlForImg + backdrop_path}
+          src={BASE_URL_IMG + backdrop_path}
           alt={title}
           className={css.image}
         />

@@ -5,7 +5,7 @@ interface FetchMoviesParams {
   page: number;
   results: Movie[];
   total_pages: number;
-  total_results: number;
+  // total_results: number;
 }
 
 const movieInstans = axios.create({
@@ -16,17 +16,15 @@ const movieInstans = axios.create({
 });
 
 export const fetchMovies = async (
-  q: string = "",
-  p: number = 1,
+  userQuery: string = "",
+  userPage: number = 1,
 ): Promise<FetchMoviesParams> => {
   const res = await movieInstans.get<FetchMoviesParams>("", {
     params: {
-      query: q,
-      page: p,
+      query: userQuery,
+      page: userPage,
     },
   });
-
-  // console.dir(res.data);
   return res.data;
 };
 
